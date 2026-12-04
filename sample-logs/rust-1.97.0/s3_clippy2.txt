@@ -1,0 +1,4 @@
+$ cargo clippy --all-targets
+    Checking se_handson v0.1.0 (~/se-handson)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+(終了コード: 0)

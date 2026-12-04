@@ -1,0 +1,3 @@
+$ git log --oneline
+3a148be chore: Cargo.toml、rustfmt.toml、.gitignore を追加
+(終了コード: 0)

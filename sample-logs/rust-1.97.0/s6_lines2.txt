@@ -1,0 +1,52 @@
+$ cargo llvm-cov report --text
+    1|       |//! マージソート。
+    2|       |
+    3|       |/// 整数のスライスを昇順に整列する。
+    4|     34|pub fn merge_sort(a: &mut [i32]) {
+    5|     34|    let n = a.len();
+    6|     34|    if n < 2 {
+    7|     20|        return;
+    8|     14|    }
+    9|     14|    let mid = n / 2;
+   10|     14|    let mut left = a[..mid].to_vec();
+   11|     14|    let mut right = a[mid..].to_vec();
+   12|     14|    merge_sort(&mut left);
+   13|     14|    merge_sort(&mut right);
+   14|     14|    merge(a, &left, &right);
+   15|     34|}
+   16|       |
+   17|       |/// 整列済みの `left` と `right` を併合して、`out` に書き戻す。
+   18|       |#[expect(
+   19|       |    clippy::many_single_char_names,
+   20|       |    reason = "添字 i, j, k と長さ n, m は慣習的な名前で、関数も短い"
+   21|       |)]
+   22|     14|fn merge(out: &mut [i32], left: &[i32], right: &[i32]) {
+   23|     14|    let n = left.len();
+   24|     14|    let m = right.len();
+   25|     14|    let mut i = 0;
+   26|     14|    let mut j = 0;
+   27|     14|    let mut k = 0;
+   28|     38|    while i < n && j < m {
+                                 ^32
+   29|     24|        if left[i] <= right[j] {
+   30|      9|            out[k] = left[i];
+   31|      9|            i += 1;
+   32|     15|        } else {
+   33|     15|            out[k] = right[j];
+   34|     15|            j += 1;
+   35|     15|        }
+   36|     24|        k += 1;
+   37|       |    }
+   38|     23|    while i < n {
+   39|      9|        out[k] = left[i];
+   40|      9|        i += 1;
+   41|      9|        k += 1;
+   42|      9|    }
+   43|     23|    while j < m {
+   44|      9|        out[k] = right[j];
+   45|      9|        j += 1;
+   46|      9|        k += 1;
+   47|      9|    }
+   48|     14|}
+
+(終了コード: 0)

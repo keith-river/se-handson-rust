@@ -1,0 +1,18 @@
+[package]
+name = "se_handson"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.81"
+
+# リンタ（clippy）の設定：C 版の clang-tidy -checks='*' に当たる。
+# 既定のチェックに加えて、pedantic（厳格）と nursery（実験的）も有効にする。
+# 指摘は警告として出る（-D warnings を付けると失敗扱いになる）。
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+# restriction は互いに矛盾するチェックを含むため、全部は有効にせず、選んで有効にする。
+missing_docs_in_private_items = "warn"

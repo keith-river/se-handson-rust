@@ -1,0 +1,11 @@
+$ cargo run --release --example merge_bench
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running `target/release/examples/merge_bench`
+size,merge_sort,std_sort
+1000,0.000057,0.000006
+10000,0.000763,0.000117
+100000,0.009443,0.001435
+1000000,0.106117,0.016961
+10000000,1.201957,0.222635
+(終了コード: 0)

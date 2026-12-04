@@ -1,0 +1,4 @@
+$ RUSTFLAGS="-D warnings" cargo build
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+(終了コード: 0)

@@ -1,0 +1,4 @@
+$ git diff --stat
+ tests/merge_sort.rs | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+(終了コード: 0)

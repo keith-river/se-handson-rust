@@ -1,0 +1,10 @@
+$ git branch -v
+* main               87bf0b5 test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+  step1-draft        d4d6b3f feat: マージソート粗削り版
+  step2-format       590f3a5 style: cargo fmt を適用（整形のみ）
+  step3-lint         a9d2b97 refactor: clippy の指摘に対応（スライス化、ドキュメント、見送りの理由を記録）
+  step4-test         601e650 test: 最初のテストを追加（失敗する）
+  step5-fix          189fd51 fix: 比較の向きを修正（降順→昇順）
+  step6-coverage     87bf0b5 test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+  step7-random-bench a942fd3 test: ランダムテストとベンチマークを追加
+(終了コード: 0)
