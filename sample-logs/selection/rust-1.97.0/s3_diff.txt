@@ -1,0 +1,33 @@
+$ git diff
+diff --git a/src/lib.rs b/src/lib.rs
+index 56723f6..1422a25 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,4 +1,7 @@
+-pub fn selection_sort(a: &mut Vec<i32>) {
++//! 選択ソート。
++
++/// 整数のスライスを昇順に整列する。
++pub fn selection_sort(a: &mut [i32]) {
+     let n = a.len();
+     if n < 2 {
+         return;
+@@ -6,14 +9,13 @@ pub fn selection_sort(a: &mut Vec<i32>) {
+     for i in 0..n - 2 {
+         let min = find_min(a, i);
+         if min != i {
+-            let tmp = a[i];
+-            a[i] = a[min];
+-            a[min] = tmp;
++            a.swap(i, min);
+         }
+     }
+ }
+ 
+-fn find_min(a: &Vec<i32>, from: usize) -> usize {
++/// `a[from..]` のうち、最小の要素の添字を返す。
++fn find_min(a: &[i32], from: usize) -> usize {
+     let mut min = from;
+     for j in from + 1..a.len() {
+         if a[j] < a[min] {
+(終了コード: 0)

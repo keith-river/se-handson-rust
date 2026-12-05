@@ -1,0 +1,32 @@
+$ cargo test
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running unittests src/lib.rs (target/debug/deps/se_handson-1433e34d1d40ae3f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/selection_sort.rs (target/debug/deps/selection_sort-115a1a9748c14c2a)
+
+running 1 test
+test three_elements_get_sorted ... FAILED
+
+failures:
+
+---- three_elements_get_sorted stdout ----
+
+thread 'three_elements_get_sorted' (1629) panicked at tests/selection_sort.rs:7:5:
+assertion `left == right` failed
+  left: [1, 3, 2]
+ right: [1, 2, 3]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    three_elements_get_sorted
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test selection_sort`
+(終了コード: 101)

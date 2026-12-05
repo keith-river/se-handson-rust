@@ -1,0 +1,15 @@
+$ git diff
+diff --git a/src/lib.rs b/src/lib.rs
+index 1422a25..375431b 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -6,7 +6,7 @@ pub fn selection_sort(a: &mut [i32]) {
+     if n < 2 {
+         return;
+     }
+-    for i in 0..n - 2 {
++    for i in 0..n - 1 {
+         let min = find_min(a, i);
+         if min != i {
+             a.swap(i, min);
+(終了コード: 0)

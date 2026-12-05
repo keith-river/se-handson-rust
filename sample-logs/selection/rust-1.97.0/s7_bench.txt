@@ -1,0 +1,13 @@
+$ cargo run --release --example selection_bench
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `release` profile [optimized] target(s) in 0.26s
+     Running `target/release/examples/selection_bench`
+size,selection_sort,std_sort
+1000,0.000249,0.000007
+2000,0.000904,0.000017
+4000,0.003360,0.000039
+8000,0.012857,0.000090
+16000,0.049611,0.000202
+32000,0.201692,0.000407
+64000,0.772220,0.000906
+(終了コード: 0)

@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 # ハンズオンの全工程（ステップ0〜7）を自動で再生し、同じブランチを作る。
-# 使い方: bash demo-auto.sh ~/se-handson-demo
+# 使い方: bash demo-auto.sh [merge|selection] [作業ディレクトリ]
+#   題材を省略すると merge（マージソート）。作業ディレクトリを省略すると
+#   ~/se-handson-rust-demo-<題材> に作る。
 #   LOG_DIR=<dir> を指定すると、各コマンドの出力を <dir>/<タグ>.txt に保存する。
 KIT_DIR="$(cd "$(dirname "$0")" && pwd)"
-export KIT_DIR
-W="${1:-$HOME/se-handson-demo}"
+TOPIC=merge
+case "${1:-}" in merge|selection) TOPIC="$1"; shift ;; esac
+if [ ! -f "$KIT_DIR/$TOPIC/topic.env" ]; then echo "題材 $TOPIC が見つかりません"; exit 1; fi
+# shellcheck disable=SC1090
+. "$KIT_DIR/$TOPIC/topic.env"
+TOPIC_DIR="$KIT_DIR/$TOPIC"
+export KIT_DIR TOPIC_DIR
+W="${1:-$HOME/se-handson-rust-demo-$TOPIC}"
 export RUST_BACKTRACE=0 CARGO_TERM_COLOR=never NO_COLOR=1
 
 if [ -z "$(git config --get user.name)" ] || [ -z "$(git config --get user.email)" ]; then
@@ -36,9 +44,9 @@ run s0_log "git log --oneline"
 
 step "ステップ1：粗削り版"
 git switch -q -c step1-draft
-cp -r "$KIT_DIR"/step1/. .
+cp -r "$TOPIC_DIR"/step1/. .
 run s1_build 'RUSTFLAGS="-D warnings" cargo build'
-git add -A && git commit -q -m "feat: マージソート粗削り版"
+git add -A && git commit -q -m "$MSG_DRAFT"
 
 step "ステップ2：フォーマッタ（cargo fmt）"
 git switch -q -c step2-format
@@ -50,29 +58,29 @@ git add -A && git commit -q -m "style: cargo fmt を適用（整形のみ）"
 step "ステップ3：リンタ（clippy）"
 git switch -q -c step3-lint
 run s3_clippy1 "cargo clippy --all-targets"
-cp -r "$KIT_DIR"/step3/. .
+cp -r "$TOPIC_DIR"/step3/. .
 run s3_clippy2 "cargo clippy --all-targets"
 run s3_diff "git diff"
-git add -A && git commit -q -m "refactor: clippy の指摘に対応（スライス化、ドキュメント、見送りの理由を記録）"
+git add -A && git commit -q -m "$MSG_LINT"
 
 step "ステップ4：最初のテスト（失敗する）"
 git switch -q -c step4-test
-cp -r "$KIT_DIR"/step4/. .
+cp -r "$TOPIC_DIR"/step4/. .
 run s4_test "cargo test"
 git add -A && git commit -q -m "test: 最初のテストを追加（失敗する）"
 
 step "ステップ5：修正"
 git switch -q -c step5-fix
-cp -r "$KIT_DIR"/step5/. .
+cp -r "$TOPIC_DIR"/step5/. .
 run s5_diff "git diff"
 run s5_test "cargo test"
-git add -A && git commit -q -m "fix: 比較の向きを修正（降順→昇順）"
+git add -A && git commit -q -m "$MSG_FIX"
 
 step "ステップ6：カバレッジ"
 git switch -q -c step6-coverage
 run s6_cov1 "cargo llvm-cov --fail-under-lines 100"
 run s6_lines1 "cargo llvm-cov report --text"
-cp -r "$KIT_DIR"/step6/. .
+cp -r "$TOPIC_DIR"/step6/. .
 run s6_stat "git diff --stat"
 run s6_cov2 "cargo llvm-cov --fail-under-lines 100"
 run s6_lines2 "cargo llvm-cov report --text"
@@ -83,13 +91,13 @@ git merge -q --ff-only step6-coverage
 
 step "ステップ7：ランダムテストとベンチマーク"
 git switch -q -c step7-random-bench
-cp -r "$KIT_DIR"/step7/. .
-run s7_random "cargo test --test merge_sort_random -- --nocapture"
-run s7_bench "cargo run --release --example merge_bench"
+cp -r "$TOPIC_DIR"/step7/. .
+run s7_random "cargo test --test $RANDOM_TEST -- --nocapture"
+run s7_bench "cargo run --release --example $BENCH"
 git add -A && git commit -q -m "test: ランダムテストとベンチマークを追加"
 
 git switch -q main
 step "まとめ"
 run s8_graph "git log --oneline --graph --all --decorate"
 run s8_branch "git branch -v"
-echo "完了: $W"
+echo "完了（題材：$TOPIC_JA）: $W"

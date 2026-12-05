@@ -1,0 +1,50 @@
+$ git diff
+diff --git a/src/lib.rs b/src/lib.rs
+index 31be7d2..56723f6 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,24 +1,24 @@
+ pub fn selection_sort(a: &mut Vec<i32>) {
+-let n = a.len();
+-if n < 2 {
+-return;
+-}
+-for i in 0..n - 2 {
+-let min = find_min(a, i);
+-if min != i {
+-let tmp = a[i];
+-a[i] = a[min];
+-a[min] = tmp;
+-}
+-}
++    let n = a.len();
++    if n < 2 {
++        return;
++    }
++    for i in 0..n - 2 {
++        let min = find_min(a, i);
++        if min != i {
++            let tmp = a[i];
++            a[i] = a[min];
++            a[min] = tmp;
++        }
++    }
+ }
+ 
+ fn find_min(a: &Vec<i32>, from: usize) -> usize {
+-let mut min = from;
+-for j in from + 1..a.len() {
+-if a[j] < a[min] {
+-min = j;
+-}
+-}
+-min
++    let mut min = from;
++    for j in from + 1..a.len() {
++        if a[j] < a[min] {
++            min = j;
++        }
++    }
++    min
+ }
+(終了コード: 0)

@@ -1,0 +1,32 @@
+$ cargo llvm-cov report --text
+    1|       |//! 選択ソート。
+    2|       |
+    3|       |/// 整数のスライスを昇順に整列する。
+    4|      7|pub fn selection_sort(a: &mut [i32]) {
+    5|      7|    let n = a.len();
+    6|      7|    if n < 2 {
+    7|      2|        return;
+    8|      5|    }
+    9|     16|    for i in 0..n - 1 {
+                           ^5
+   10|     16|        let min = find_min(a, i);
+   11|     16|        if min != i {
+   12|      9|            a.swap(i, min);
+   13|      9|        }
+                      ^7
+   14|       |    }
+   15|      7|}
+   16|       |
+   17|       |/// `a[from..]` のうち、最小の要素の添字を返す。
+   18|     16|fn find_min(a: &[i32], from: usize) -> usize {
+   19|     16|    let mut min = from;
+   20|     39|    for j in from + 1..a.len() {
+                           ^16
+   21|     39|        if a[j] < a[min] {
+   22|     15|            min = j;
+   23|     24|        }
+   24|       |    }
+   25|     16|    min
+   26|     16|}
+
+(終了コード: 0)

@@ -28,8 +28,8 @@ fi
 # 実際に、整形・リント・カバレッジが通るかを、配布物で試す
 tmp=$(mktemp -d)
 cp -r "$KIT_DIR"/step0/. "$tmp"/
-cp -r "$KIT_DIR"/step5/. "$tmp"/
-cp -r "$KIT_DIR"/step6/. "$tmp"/
+cp -r "$KIT_DIR"/merge/step5/. "$tmp"/
+cp -r "$KIT_DIR"/merge/step6/. "$tmp"/
 if (cd "$tmp" && cargo fmt --check >/dev/null 2>&1); then ok "cargo fmt が動く"; else bad "cargo fmt が動きません"; fi
 if (cd "$tmp" && cargo clippy --all-targets -- -D warnings >/dev/null 2>&1); then ok "cargo clippy が動く"; else bad "cargo clippy が動きません（初回は依存の取得のためネットワークが必要）"; fi
 if (cd "$tmp" && cargo test >/dev/null 2>&1); then ok "cargo test が動く"; else bad "cargo test が動きません"; fi
