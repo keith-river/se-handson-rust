@@ -1,5 +1,7 @@
 # ソフトウェア評価 ガイダンス：簡易ハンズオン（Rust・マージソート版・約20分）
 
+> 初学者には、より素朴な題材の[選択ソート版](handson-selection.md)もある。流れと実験項目は同じである。
+
 予備実験（0週目）の流れを、**マージソートを題材に**、Rust で手を動かして一周する。ゴールは次の2つである。
 
 - 「書く → 整形 → リント → テスト → 修正 → カバレッジ」という点検の流れを、実際のコマンドと出力で体験する。
@@ -52,10 +54,10 @@
 
 |ファイル|内容|
 |-|-|
-|`kit/step0/`、`step1/`、`step3/`〜`step7/`|各ステップで使うファイル（`cp -r` で作業ディレクトリに重ねる。ステップ2は `cargo fmt` を実行するだけなので、ファイルはない）|
+|`kit/step0/`（共通）、`kit/merge/step1/`、`step3/`〜`step7/`|各ステップで使うファイル（`cp -r` で作業ディレクトリに重ねる。ステップ2は `cargo fmt` を実行するだけなので、ファイルはない）|
 |`kit/check-env.sh`|ツールがそろっているかの点検|
-|`kit/demo-auto.sh`|全工程を自動再生（リハーサル・非常用）|
-|`sample-logs/`|リハーサルで得た実行ログ（この資料に載せたものと同じ）|
+|`kit/demo-auto.sh`|全工程を自動再生（リハーサル・非常用）。`bash kit/demo-auto.sh merge <作業ディレクトリ>`|
+|`sample-logs/merge/`|リハーサルで得た実行ログ（この資料に載せたものと同じ）|
 
 ### Rust を入れる
 
@@ -130,7 +132,7 @@ $ git log --oneline
 
 ```
 git switch -c step1-draft
-cp -r $KIT_DIR/step1/. .
+cp -r $KIT_DIR/merge/step1/. .
 cat src/lib.rs          # bat src/lib.rs でもよい
 RUSTFLAGS="-D warnings" cargo build
 git add -A
@@ -361,7 +363,7 @@ warning: `se_handson` (lib test) generated 4 warnings
 反映したファイルを置いて、もう一度リンタをかけ、差分を見る。
 
 ```
-cp -r $KIT_DIR/step3/. .
+cp -r $KIT_DIR/merge/step3/. .
 cargo clippy --all-targets
 ```
 
@@ -453,7 +455,7 @@ git commit -m "refactor: clippy の指摘に対応（スライス化、ドキュ
 
 ```
 git switch -c step4-test
-cp -r $KIT_DIR/step4/. .
+cp -r $KIT_DIR/merge/step4/. .
 cargo test
 ```
 
@@ -509,7 +511,7 @@ git commit -m "test: 最初のテストを追加（失敗する）"
 
 ```
 git switch -c step5-fix
-cp -r $KIT_DIR/step5/. .
+cp -r $KIT_DIR/merge/step5/. .
 git diff
 ```
 
@@ -671,7 +673,7 @@ $ cargo llvm-cov report --text
 実行されていないのは、33〜35行目（右の要素が小さいときに右を書き出す `else` 側）と、39〜42行目（左の要素が残ったときの書き出し）である。**昇順の配列だけを試したので、右が小さい場面も、右が先に尽きる場面も、一度も起きなかった。** 逆順、負数と重複、要素2個・1個・0個のテストを足す。
 
 ```
-cp -r $KIT_DIR/step6/. .
+cp -r $KIT_DIR/merge/step6/. .
 git diff --stat
 ```
 
@@ -772,7 +774,7 @@ git diff -w step1-draft step2-format
 
 ```
 git switch -c step7-random-bench
-cp -r $KIT_DIR/step7/. .
+cp -r $KIT_DIR/merge/step7/. .
 cargo test --test merge_sort_random -- --nocapture
 cargo run --release --example merge_bench
 ```
@@ -833,9 +835,9 @@ size,merge_sort,std_sort
   ```
 - どうしても進まない場合や、デモを一気に見せたい場合は、自動再生を使う（完成版のリポジトリが全ブランチ入りでできる）：
   ```
-  bash ~/se-handson-rust/kit/demo-auto.sh ~/se-handson-demo
+  bash ~/se-handson-rust/kit/demo-auto.sh merge ~/se-handson-demo-merge
   ```
-  新しいディレクトリを作り、ステップ0〜7をすべて自動で実行して、同じブランチを作る。既に同じ名前のディレクトリがあると中断するので、`rm -rf ~/se-handson-demo` してからやり直す。
+  新しいディレクトリを作り、ステップ0〜7をすべて自動で実行して、同じブランチを作る。作業ディレクトリを省略すると `~/se-handson-rust-demo-merge` に作る。既に同じ名前のディレクトリがあると中断するので、別の場所を指定するか、削除してからやり直す（他の題材や、他の言語版のデモと名前が重ならないようにする）。
 - `Author identity unknown` と出てコミットできない：`git config --global user.name "名前"` と `git config --global user.email "you@example.com"` を設定する。
 - `error: no such command: llvm-cov`：`cargo install cargo-llvm-cov --locked` が済んでいない。
 - `error: ... llvm-tools` や、`llvm-profdata` が見つからない：`rustup component add llvm-tools-preview` を実行する。
@@ -851,6 +853,6 @@ size,merge_sort,std_sort
 - **分岐カバレッジは、stable の Rust では出ない。** 代わりに、リージョンを見る。nightly では `cargo +nightly llvm-cov --branch` で分岐も見られる（実験的）。
 - **clippy の指摘が違う。** C 版は命名・未初期化変数が中心だったが、Rust 版は `ptr_arg`、ドキュメント、1文字の名前の多さになった。`#[expect(..., reason = "...")]` で、見送りの理由をコードに残す点は Rust 固有である。`Cargo.toml` の `rust-version = "1.81"` は、`#[expect]` が使える最小の版である。
 - **カバレッジの道具の導入に手間がある。** `cargo-llvm-cov` のコンパイルに1〜3分かかり、`llvm-tools-preview` も要る。事前準備で済ませておく。
-- **動作確認の範囲。** 全工程を通して、終了コードと件数を確かめたのは、Linux（Ubuntu 24.04、x86_64）上の Rust 1.97.0 のみである。**macOS、WSL、Debian では未確認**である。事前に `check-env.sh` で確認してほしい。clippy の文言やカバレッジの表の形式は、版で変わりうる。
+- **動作確認の範囲。** 全工程を通して、終了コードと件数を確かめたのは、Linux（Ubuntu 24.04、x86_64）上の Rust 1.97.0 である。加えて、**Debian（管理者権限なし、`cc` はシステム標準）上の Rust 1.99.0 で、`check-env.sh` と `demo-auto.sh` が最後まで通ること**を、利用者の実行結果で確認した（clippy の指摘件数、テストの失敗、カバレッジの81.58%／100%は同じで、変わったのはパスと所要時間、clippy の案内 URL の版表記のみ）。**macOS、WSL では未確認**である。事前に `check-env.sh` で確認してほしい。clippy の文言やカバレッジの表の形式は、版で変わりうる。
 - **カバレッジの計測は、作成環境の都合で代用した。** 作成環境からは、rustup のコンポーネント配布先に届かず、`llvm-tools-preview` を入れられなかった。そのため、Rust 1.97.0（LLVM 22）の出力を、LLVM 20 の `llvm-cov`／`llvm-profdata` で集計した（`LLVM_COV`／`LLVM_PROFDATA` で指定）。実機では `llvm-tools-preview`（rustc と同じ LLVM）が使われるので、結果は同じはずだが、表の細部が違う可能性がある。
 - **ベンチマークの値**は、環境で変わる。傾向（10倍で約10〜13倍、標準の `sort` のほうが速い）を見る。

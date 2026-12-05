@@ -1,0 +1,10 @@
+$ git log --oneline --graph --all --decorate
+* 809d00a (step7-random-bench) test: ランダムテストとベンチマークを追加
+* ec315ed (HEAD -> main, step6-coverage) test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+* f393c7a (step5-fix) fix: 外側ループの回数を修正（最後の1組が未整列）
+* 5ce3b00 (step4-test) test: 最初のテストを追加（失敗する）
+* c542db6 (step3-lint) refactor: clippy の指摘に対応（swap、スライス化、ドキュメント）
+* ccbb8b4 (step2-format) style: cargo fmt を適用（整形のみ）
+* 868817f (step1-draft) feat: 選択ソート粗削り版
+* 9680039 chore: Cargo.toml、rustfmt.toml、.gitignore を追加
+(終了コード: 0)

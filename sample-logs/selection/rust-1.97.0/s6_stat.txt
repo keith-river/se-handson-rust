@@ -1,0 +1,4 @@
+$ git diff --stat
+ tests/selection_sort.rs | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+(終了コード: 0)

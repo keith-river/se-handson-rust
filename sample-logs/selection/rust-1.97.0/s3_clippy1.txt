@@ -1,0 +1,42 @@
+$ cargo clippy --all-targets
+    Checking se_handson v0.1.0 (~/se-handson)
+warning: this looks like you are swapping elements of `a` manually
+  --> src/lib.rs:9:13
+   |
+ 9 | /             let tmp = a[i];
+10 | |             a[i] = a[min];
+11 | |             a[min] = tmp;
+   | |_________________________^ help: try: `a.swap(i, min);`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#manual_swap
+   = note: `-W clippy::manual-swap` implied by `-W clippy::all`
+   = help: to override `-W clippy::all` add `#[allow(clippy::manual_swap)]`
+
+warning: writing `&Vec` instead of `&[_]` involves a new object where a slice will do
+  --> src/lib.rs:16:16
+   |
+16 | fn find_min(a: &Vec<i32>, from: usize) -> usize {
+   |                ^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#ptr_arg
+   = note: `-W clippy::ptr-arg` implied by `-W clippy::all`
+   = help: to override `-W clippy::all` add `#[allow(clippy::ptr_arg)]`
+help: change this to
+   |
+16 - fn find_min(a: &Vec<i32>, from: usize) -> usize {
+16 + fn find_min(a: &[i32], from: usize) -> usize {
+   |
+
+warning: missing documentation for a function
+  --> src/lib.rs:16:4
+   |
+16 | fn find_min(a: &Vec<i32>, from: usize) -> usize {
+   |    ^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#missing_docs_in_private_items
+   = note: requested on the command line with `-W clippy::missing-docs-in-private-items`
+
+warning: `se_handson` (lib) generated 3 warnings (1 duplicate) (run `cargo clippy --fix --lib -p se_handson -- ` to apply 1 suggestion)
+warning: `se_handson` (lib test) generated 2 warnings (1 duplicate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+(終了コード: 0)
