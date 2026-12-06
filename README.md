@@ -29,7 +29,7 @@ Rust 1.81 以上（動作確認：1.97.0、Linux）を、rustup で入れてか�
 ```
 rustup component add rustfmt clippy llvm-tools-preview
 cargo install cargo-llvm-cov --locked          # コンパイルに1〜3分
-git clone https://github.com/<your-account>/se-handson-rust.git ~/se-handson-rust
+git clone https://github.com/keith-river/se-handson-rust.git ~/se-handson-rust
 bash ~/se-handson-rust/kit/check-env.sh        # 環境の点検
 ```
 

@@ -82,7 +82,7 @@
 ### 事前に各自で1回だけ
 
 ```
-git clone https://github.com/<your-account>/se-handson-rust.git ~/se-handson-rust
+git clone https://github.com/keith-river/se-handson-rust.git ~/se-handson-rust
 bash ~/se-handson-rust/kit/check-env.sh
 git config --global user.name  "あなたの名前"
 git config --global user.email "you@example.com"

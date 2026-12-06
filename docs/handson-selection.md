@@ -63,7 +63,7 @@
 Rust・rustfmt・clippy・cargo-llvm-cov の導入手順と、`check-env.sh` による点検は、[マージソート版の「3. 事前準備」](handson-merge.md#3-事前準備配布物と環境)と同じである（Rust 1.81 以上、C のリンカ `cc` が必要）。事前に各自で1回だけ：
 
 ```
-git clone https://github.com/<your-account>/se-handson-rust.git ~/se-handson-rust
+git clone https://github.com/keith-river/se-handson-rust.git ~/se-handson-rust
 bash ~/se-handson-rust/kit/check-env.sh
 git config --global user.name  "あなたの名前"
 git config --global user.email "you@example.com"
