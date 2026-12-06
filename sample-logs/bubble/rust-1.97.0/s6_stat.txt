@@ -1,0 +1,4 @@
+$ git diff --stat
+ tests/bubble_sort.rs | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+(終了コード: 0)

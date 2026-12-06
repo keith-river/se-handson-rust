@@ -1,0 +1,20 @@
+$ cargo llvm-cov report --text
+    1|       |//! バブルソート。
+    2|       |
+    3|       |/// 整数のスライスの先頭 `n` 個を昇順に整列する。
+    4|      1|pub fn bubble_sort(n: usize, a: &mut [i32]) {
+    5|      1|    if n < 2 {
+    6|      0|        return;
+    7|      1|    }
+    8|      5|    for i in 0..n {
+                           ^1
+    9|     10|        for j in 1..n - i {
+                               ^5
+   10|     10|            if a[j - 1] > a[j] {
+   11|      0|                a.swap(j - 1, j);
+   12|     10|            }
+   13|       |        }
+   14|       |    }
+   15|      1|}
+
+(終了コード: 0)

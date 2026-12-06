@@ -1,0 +1,12 @@
+$ cargo test --test bubble_sort_random -- --nocapture
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running tests/bubble_sort_random.rs (target/debug/deps/bubble_sort_random-adca94176d3edd6c)
+
+running 1 test
+trials = 10000, failures = 0
+test random_inputs_match_std_sort ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+(終了コード: 0)

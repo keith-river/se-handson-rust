@@ -1,0 +1,32 @@
+$ cargo test
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running unittests src/lib.rs (target/debug/deps/se_handson-1433e34d1d40ae3f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bubble_sort.rs (target/debug/deps/bubble_sort-ebf55588588bdad3)
+
+running 1 test
+test sorted_stays_sorted ... FAILED
+
+failures:
+
+---- sorted_stays_sorted stdout ----
+
+thread 'sorted_stays_sorted' (545) panicked at tests/bubble_sort.rs:7:5:
+assertion `left == right` failed
+  left: [5, 4, 3, 2, 1]
+ right: [1, 2, 3, 4, 5]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sorted_stays_sorted
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test bubble_sort`
+(終了コード: 101)

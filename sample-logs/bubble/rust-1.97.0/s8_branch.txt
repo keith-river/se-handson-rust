@@ -1,0 +1,10 @@
+$ git branch -v
+* main               78689b4 test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+  step1-draft        02e869d feat: バブルソート粗削り版
+  step2-format       cae56d4 style: cargo fmt を適用（整形のみ）
+  step3-lint         5c8fc54 refactor: clippy の指摘に対応（swap、スライス化、ドキュメント）
+  step4-test         09c9ac1 test: 最初のテストを追加（失敗する）
+  step5-fix          7f78035 fix: 比較の向きを修正（降順→昇順）、短い配列を早期 return
+  step6-coverage     78689b4 test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+  step7-random-bench f29b237 test: ランダムテストとベンチマークを追加
+(終了コード: 0)

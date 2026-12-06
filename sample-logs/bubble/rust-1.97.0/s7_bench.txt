@@ -1,0 +1,14 @@
+$ cargo run --release --example bubble_bench
+   Compiling se_handson v0.1.0 (~/se-handson)
+    Finished `release` profile [optimized] target(s) in 0.30s
+     Running `target/release/examples/bubble_bench`
+size,bubble_sort,std_sort
+100,0.000003,0.000000
+200,0.000013,0.000001
+500,0.000112,0.000003
+1000,0.000417,0.000006
+2000,0.001486,0.000013
+5000,0.009044,0.000041
+10000,0.038286,0.000107
+20000,0.324002,0.000246
+(終了コード: 0)

@@ -1,0 +1,22 @@
+$ git diff
+diff --git a/src/lib.rs b/src/lib.rs
+index 9a876ef..38a8ce1 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,10 +1,11 @@
+-pub fn bubble_sort(n: usize, a: &mut Vec<i32>) {
++//! バブルソート。
++
++/// 整数のスライスの先頭 `n` 個を昇順に整列する。
++pub fn bubble_sort(n: usize, a: &mut [i32]) {
+     for i in 0..n {
+         for j in 1..n - i {
+             if a[j - 1] < a[j] {
+-                let t = a[j - 1];
+-                a[j - 1] = a[j];
+-                a[j] = t;
++                a.swap(j - 1, j);
+             }
+         }
+     }
+(終了コード: 0)

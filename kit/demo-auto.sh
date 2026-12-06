@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ハンズオンの全工程（ステップ0〜7）を自動で再生し、同じブランチを作る。
-# 使い方: bash demo-auto.sh [merge|selection] [作業ディレクトリ]
+# 使い方: bash demo-auto.sh [merge|selection|bubble] [作業ディレクトリ]
 #   題材を省略すると merge（マージソート）。作業ディレクトリを省略すると
 #   ~/se-handson-rust-demo-<題材> に作る。
 #   LOG_DIR=<dir> を指定すると、各コマンドの出力を <dir>/<タグ>.txt に保存する。
 KIT_DIR="$(cd "$(dirname "$0")" && pwd)"
 TOPIC=merge
-case "${1:-}" in merge|selection) TOPIC="$1"; shift ;; esac
+case "${1:-}" in merge|selection|bubble) TOPIC="$1"; shift ;; esac
 if [ ! -f "$KIT_DIR/$TOPIC/topic.env" ]; then echo "題材 $TOPIC が見つかりません"; exit 1; fi
 # shellcheck disable=SC1090
 . "$KIT_DIR/$TOPIC/topic.env"

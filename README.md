@@ -4,10 +4,11 @@
 コマンドと `git diff` の before/after で一周する教材です。C 言語版（バブルソート）と**実験項目は同じ**で、
 言語とツールを Rust 用に置き換えています。実演では、各ステップで C 言語との対応を口頭で補足します。
 
-題材は2つあります（どちらも、流れと実験項目は同じです）。
+題材は3つあります（どれも、流れと実験項目は同じです）。
 
 |題材|向いている人|手順書|
 |-|-|-|
+|バブルソート|**事前の演習**。C 言語版に、書き方もバグも最も近い|[docs/handson-bubble.md](docs/handson-bubble.md)|
 |選択ソート|Rust の初学者。ループと `swap` だけで読める|[docs/handson-selection.md](docs/handson-selection.md)|
 |マージソート|再帰に慣れている人。clippy の指摘を「見送る」例がある|[docs/handson-merge.md](docs/handson-merge.md)|
 
@@ -33,7 +34,7 @@ bash ~/se-handson-rust/kit/check-env.sh        # 環境の点検
 ```
 
 - C 言語との対応表（口頭補足の根拠）：[docs/c-vs-rust.md](docs/c-vs-rust.md)
-- 自動再生（全ブランチ入りの完成版リポジトリを作る）：`bash kit/demo-auto.sh selection`（または `merge`）。作業ディレクトリを省略すると `~/se-handson-rust-demo-<題材>` に作ります
+- 自動再生（全ブランチ入りの完成版リポジトリを作る）：`bash kit/demo-auto.sh bubble`（または `selection`、`merge`）。作業ディレクトリを省略すると `~/se-handson-rust-demo-<題材>` に作ります
 - 実行ログの実例：[sample-logs/](sample-logs/)
 
 ## 構成
@@ -46,7 +47,7 @@ sample-logs/      リハーサルで得た実ログ（題材ごと。Rust 1.97.0
 
 ## 既知の制限
 
-- 動作確認：Linux（Ubuntu 24.04）の Rust 1.97.0（両題材）。マージソート版は、Debian（管理者権限なし）の Rust 1.99.0 でも通ることを確認済みです。macOS、WSL は未確認です。
+- 動作確認：Linux（Ubuntu 24.04）の Rust 1.97.0（3題材とも）。マージソート版は、Debian（管理者権限なし）の Rust 1.99.0 でも通ることを確認済みです。macOS、WSL は未確認です。
 - 分岐カバレッジは、stable の Rust では出ません（nightly の `--branch` のみ）。
 - 作成環境から rustup の配布先に届かなかったため、カバレッジは LLVM 20 のツールで代用して集計しました（手順書の末尾を参照）。
 
