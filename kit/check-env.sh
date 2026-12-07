@@ -12,7 +12,12 @@ done
 
 ver=$(rustc --version | awk '{print $2}')
 echo "     rustc $ver"
-case "$ver" in 1.8[1-9].*|1.9[0-9].*|1.[2-9][0-9][0-9].*) ok "Rust 1.81 以上" ;; *) bad "Rust 1.81 以上が必要です（今は $ver）。rustup update を実行してください" ;; esac
+major=${ver%%.*}; rest=${ver#*.}; minor=${rest%%.*}
+if [ "$major" -gt 1 ] 2>/dev/null || { [ "$major" -eq 1 ] && [ "$minor" -ge 81 ]; } 2>/dev/null; then
+  ok "Rust 1.81 以上"
+else
+  bad "Rust 1.81 以上が必要です（今は $ver）。rustup update を実行してください"
+fi
 
 cargo fmt --version >/dev/null 2>&1 && ok "フォーマッタ（rustfmt）" || bad "rustfmt がありません（rustup component add rustfmt）"
 cargo clippy --version >/dev/null 2>&1 && ok "リンタ（clippy）" || bad "clippy がありません（rustup component add clippy）"
