@@ -145,7 +145,7 @@ git config --global user.email "you@example.com"
 export KIT_DIR=~/se-handson-rust/kit
 mkdir ~/se-handson && cd ~/se-handson
 git init -b main
-cp -r $KIT_DIR/bubble/step0/* .
+cp -r $KIT_DIR/step0/. .
 git add -A
 git commit -m "chore: Cargo.toml、rustfmt.toml、.gitignore を追加"
 git log --oneline
