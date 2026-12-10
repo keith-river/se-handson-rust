@@ -145,7 +145,7 @@ git config --global user.email "you@example.com"
 export KIT_DIR=~/se-handson-rust/kit
 mkdir ~/se-handson && cd ~/se-handson
 git init -b main
-cp -r $KIT_DIR/step0/. .
+cp -r $KIT_DIR/bubble/step0/* .
 git add -A
 git commit -m "chore: Cargo.toml、rustfmt.toml、.gitignore を追加"
 git log --oneline
@@ -171,7 +171,7 @@ $ git log --oneline
 
 ```
 git switch -c step1-draft
-cp -r $KIT_DIR/bubble/step1/. .
+cp -r $KIT_DIR/bubble/step1/* .
 cat src/lib.rs          # bat src/lib.rs でもよい
 RUSTFLAGS="-D warnings" cargo build
 git add -A
@@ -303,7 +303,7 @@ warning: `se_handson` (lib) generated 2 warnings (2 duplicates)
 (終了コード: 0)
 ```
 
-読み方：1件目は、`&mut Vec<i32>` ではなく、スライス `&mut [i32]` で受ければ、配列でも `Vec` でも渡せるという指摘（`ptr_arg`）。C の `int *a` に近いのは、実は、`Vec` より**スライス**のほうである（どちらも「連続した要素の並びへの参照」）。2件目は、`t` を使った手作業の入れ替えが、標準の `a.swap(j - 1, j)` で書けるという指摘（`manual_swap`）。
+**読み方**：1件目は、`&mut Vec<i32>` ではなく、スライス `&mut [i32]` で受ければ、配列でも `Vec` でも渡せるという指摘（`ptr_arg`）。C の `int *a` に近いのは、実は、`Vec` より**スライス**のほうである（どちらも「連続した要素の並びへの参照」）。2件目は、`t` を使った手作業の入れ替えが、標準の `a.swap(j - 1, j)` で書けるという指摘（`manual_swap`）。
 
 直してから、もう一度実行する。配布物の `step3` は、2件とも直し、説明（ドキュメントコメント）を足したものである：
 
